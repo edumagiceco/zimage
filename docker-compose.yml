@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: zimage-backend
+    restart: unless-stopped
+    environment:
+      - MODEL_NAME=Tongyi-MAI/Z-Image-Turbo
+      - DEVICE=cuda
+      - TORCH_DTYPE=bfloat16
+      - CORS_ORIGINS=["*"]
+    volumes:
+      - model_cache:/root/.cache/huggingface
+      - generated_images:/app/generated_images
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 30s
+      retries: 3
+      start_period: 120s
+    networks:
+      - zimage-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: zimage-frontend
+    restart: unless-stopped
+    ports:
+      - "0.0.0.0:8082:3000"
+    depends_on:
+      - backend
+    networks:
+      - zimage-network
+
+volumes:
+  model_cache:
+    name: zimage-model-cache
+  generated_images:
+    name: zimage-generated-images
+
+networks:
+  zimage-network:
+    driver: bridge
