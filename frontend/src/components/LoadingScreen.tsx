@@ -7,20 +7,20 @@ interface LoadingScreenProps {
 }
 
 const TIPS = [
-  { icon: Lightbulb, text: "Z-Image uses only 8 inference steps for lightning-fast generation" },
-  { icon: Sparkles, text: "The 6B parameter model delivers high-quality results in under a second" },
-  { icon: Palette, text: "Try adding more details to your prompt for better results" },
-  { icon: Wand2, text: "English prompts often produce more consistent results" },
-  { icon: Lightbulb, text: "Z-Image runs efficiently on consumer GPUs with 16GB VRAM" },
-  { icon: Sparkles, text: "The S3-DiT architecture enables single-stream diffusion" },
+  { icon: Lightbulb, text: "Z-Image는 단 8단계 추론으로 초고속 생성이 가능합니다" },
+  { icon: Sparkles, text: "60억 파라미터 모델이 1초 이내에 고품질 결과를 제공합니다" },
+  { icon: Palette, text: "프롬프트에 더 많은 세부사항을 추가하면 더 좋은 결과를 얻을 수 있습니다" },
+  { icon: Wand2, text: "영어 프롬프트가 더 일관된 결과를 만들어냅니다" },
+  { icon: Lightbulb, text: "Z-Image는 16GB VRAM의 일반 GPU에서도 효율적으로 작동합니다" },
+  { icon: Sparkles, text: "S3-DiT 아키텍처가 단일 스트림 확산을 가능하게 합니다" },
 ]
 
 const LOADING_MESSAGES = [
-  "Preparing the canvas...",
-  "Mixing colors...",
-  "Painting your imagination...",
-  "Adding final touches...",
-  "Almost there...",
+  "캔버스 준비 중...",
+  "색상 혼합 중...",
+  "상상을 그림으로 표현 중...",
+  "마무리 작업 중...",
+  "거의 완료...",
 ]
 
 export default function LoadingScreen({ prompt }: LoadingScreenProps) {
@@ -153,14 +153,14 @@ export default function LoadingScreen({ prompt }: LoadingScreenProps) {
           />
         </div>
         <div className="flex justify-between mt-2 text-sm text-white/40">
-          <span>Generating...</span>
+          <span>생성 중...</span>
           <span>{Math.round(progress)}%</span>
         </div>
       </div>
 
       {/* Prompt Preview */}
       <div className="w-full max-w-md mb-8 p-4 glass rounded-xl">
-        <p className="text-sm text-white/60 mb-1">Your prompt:</p>
+        <p className="text-sm text-white/60 mb-1">입력한 프롬프트:</p>
         <p className="text-white/80 line-clamp-2">{prompt}</p>
       </div>
 

@@ -68,8 +68,8 @@ function App() {
               <Zap className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h1 className="text-xl font-bold gradient-text">Z-Image Studio</h1>
-              <p className="text-xs text-white/40">Powered by Z-Image Turbo</p>
+              <h1 className="text-xl font-bold gradient-text">MagicEcole</h1>
+              <p className="text-xs text-white/40">AI 이미지 생성기</p>
             </div>
           </motion.div>
 
@@ -106,7 +106,7 @@ function App() {
                   animate={{ opacity: 1, y: 0 }}
                   className="text-4xl sm:text-5xl font-bold mb-4"
                 >
-                  <span className="gradient-text">Create Amazing Images</span>
+                  <span className="gradient-text">MagicEcole</span>
                 </motion.h2>
                 <motion.p
                   initial={{ opacity: 0, y: 20 }}
@@ -114,7 +114,7 @@ function App() {
                   transition={{ delay: 0.1 }}
                   className="text-white/60 text-lg"
                 >
-                  Transform your ideas into stunning visuals with AI
+                  당신의 상상을 AI로 멋진 이미지로 만들어보세요
                 </motion.p>
               </div>
 
@@ -128,7 +128,7 @@ function App() {
                   className="mt-4 p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-center"
                 >
                   <p className="text-red-400">
-                    {error.message || 'Failed to generate image. Please try again.'}
+                    {error.message || '이미지 생성에 실패했습니다. 다시 시도해주세요.'}
                   </p>
                 </motion.div>
               )}
@@ -174,7 +174,7 @@ function App() {
                   onClick={handleNewImage}
                   className="text-white/60 hover:text-white/80 transition-colors underline underline-offset-4"
                 >
-                  Create a new image
+                  새 이미지 만들기
                 </button>
               </motion.div>
             </motion.div>
@@ -184,7 +184,7 @@ function App() {
 
       {/* Footer */}
       <footer className="py-4 px-4 text-center text-white/30 text-sm">
-        <p>Built with Z-Image Turbo - Sub-second AI image generation</p>
+        <p>MagicEcole - Z-Image Turbo 기반 AI 이미지 생성기</p>
       </footer>
     </div>
   )

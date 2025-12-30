@@ -74,7 +74,7 @@ export default function ImageDisplay({
                    shadow-lg shadow-green-500/30"
         >
           <Sparkles className="w-4 h-4 text-white" />
-          <span className="text-sm font-medium text-white">Generated!</span>
+          <span className="text-sm font-medium text-white">생성 완료!</span>
         </motion.div>
       </div>
 
@@ -108,7 +108,7 @@ export default function ImageDisplay({
                      rounded-xl text-white transition-colors"
           >
             <Download className="w-4 h-4" />
-            Download
+            다운로드
           </motion.button>
 
           <motion.button
@@ -122,12 +122,12 @@ export default function ImageDisplay({
             {copied ? (
               <>
                 <Check className="w-4 h-4 text-green-400" />
-                Copied!
+                복사됨!
               </>
             ) : (
               <>
                 <Copy className="w-4 h-4" />
-                Copy Prompt
+                프롬프트 복사
               </>
             )}
           </motion.button>
@@ -143,7 +143,7 @@ export default function ImageDisplay({
                      shadow-lg shadow-purple-500/25"
           >
             <RefreshCw className="w-4 h-4" />
-            Regenerate
+            다시 생성
           </motion.button>
         </div>
       </motion.div>
